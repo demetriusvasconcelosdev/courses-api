@@ -15,3 +15,49 @@ Domain records and the application service have no Spring dependencies. Wiring c
 ## Verification
 
 Run `mvn package` with Java 21.
+
+<!-- fluxo -->
+## Cadastro de cursos
+
+Cadastre React na categoria Web, pesquise por web e desative o registro antes de excluí-lo.
+
+### Regras de negócio
+
+- Nome e categoria precisam conter texto. O campo `active` permite mudar a disponibilidade sem excluir o curso.
+- A pesquisa verifica se o termo ocorre no nome ou na categoria, sem distinguir maiúsculas de minúsculas.
+- Edição e exclusão exigem um identificador existente.
+
+### Fluxo HTTP verificado
+
+| Etapa | Ação | Requisição | HTTP |
+| ---: | --- | --- | ---: |
+| 1 | Criar curso | `POST /courses` | 201 |
+| 2 | Pesquisar cursos | `GET /courses?search=web` | 200 |
+| 3 | Desativar curso | `PUT /courses/{id}` | 200 |
+| 4 | Excluir curso | `DELETE /courses/{id}` | 200 |
+
+### Swagger e exemplos
+
+O [contrato OpenAPI](docs/fluxo/openapi.json) reúne as operações do exemplo e as respostas da execução local em `http://127.0.0.1:8080`.
+
+<details>
+<summary>Abrir o contrato no Swagger UI local</summary>
+
+Na raiz do repositório, execute o comando abaixo e abra [o Swagger UI](http://127.0.0.1:8091). O contêiner serve a documentação. Inicie a aplicação separadamente para consultar as rotas. As chamadas pelo navegador dependem das permissões de origem da API.
+
+```sh
+docker run --rm -p 127.0.0.1:8091:8080 \
+  -v "$PWD/docs/fluxo:/exemplos:ro" \
+  -e SWAGGER_JSON=/exemplos/openapi.json swaggerapi/swagger-ui
+```
+
+</details>
+
+**1. Swagger UI com as operações de cadastro de cursos**
+
+![Swagger UI com as operações de cadastro de cursos](docs/fluxo/1.png)
+
+**2. Criar curso no Swagger UI**
+
+![Criar curso no Swagger UI](docs/fluxo/2.png)
+<!-- /fluxo -->
